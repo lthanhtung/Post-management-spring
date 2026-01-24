@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>header</title>
+
+</head>
+<body>
+
+<nav th:fragment="${header}" class="navbar navbar-dark bg-dark navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="/">UserApp</a>
+        <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" th:href="@{/users}">User</a></li>
+            <li class="nav-item"><a class="nav-link" th:href="@{tags}">Tag</a></li>
+            <li class="nav-item"><a class="nav-link" th:href="@{/posts}">Post</a></li>
+        </ul>
+
+        <!-- CHƯA LOGIN -->
+        <div sec:authorize="!isAuthenticated()">
+            <a th:href="@{/login}" class="btn btn-outline-light">
+                Login
+            </a>
+        </div>
+        <!-- ĐÃ LOGIN -->
+        <div sec:authorize="isAuthenticated()">
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn btn-outline-light">
+                    Logout
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+
+</body>
+</html>
