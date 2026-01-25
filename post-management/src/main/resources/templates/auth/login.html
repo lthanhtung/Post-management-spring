@@ -15,6 +15,22 @@
                     <h4>Login</h4>
                 </div>
                 <div class="card-body">
+
+                    <div th:if="${param.error}" class="alert alert-danger">
+                        Email hoặc mật khẩu không hợp lệ.
+                    </div>
+
+                    <div th:if="${param.logout}" class="alert alert-success">
+                        Bạn đã đăng xuất thành công.
+                    </div>
+
+                    <div th:if="${param.expired}" class="alert alert-warning">
+                        Phiên đăng nhập của bạn đã hết hạn.
+                    </div>
+                    <div th:if="${registerSuccess}" class="alert alert-success">
+                        <span th:text="${registerSuccess}"></span>
+                    </div>
+
                     <form method="post" th:action="@{login}">
                         <div class="mb-3">
                             <input

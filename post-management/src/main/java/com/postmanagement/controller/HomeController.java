@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @AllArgsConstructor
@@ -29,7 +30,7 @@ public class HomeController {
         return "/auth/register";
     }
     @PostMapping("/register")
-    public String registerUser(@Valid @ModelAttribute User user, BindingResult bindingResult, @RequestParam String comfirmPassword){
+    public String registerUser(@Valid @ModelAttribute User user, BindingResult bindingResult, @RequestParam String comfirmPassword, RedirectAttributes redirectAttributes){
 //        check password và comfirm password
         if (!user.getPassword().equals(comfirmPassword)){
             bindingResult.rejectValue("password","password.notmatch","Mật khẩu xác nhận không khớp");
@@ -44,6 +45,8 @@ public class HomeController {
         }
 
         this.userService.RegisterUser(user);
+
+        redirectAttributes.addFlashAttribute("registerSuccess","Đăng ký thành công");
 
         return "redirect:/login";
     }

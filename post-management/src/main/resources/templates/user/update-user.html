@@ -18,11 +18,15 @@
         <div class="mb-3">
             <label>Username</label>
             <input th:field="*{userName}"  class="form-control">
+            <small class="text-danger" th:errors="*{userName}"></small>
+
         </div>
 
         <div class="mb-3">
             <label>Email</label>
             <input type="email" th:field="*{email}" class="form-control">
+            <small class="text-danger" th:errors="*{email}"></small>
+
         </div>
 
         <div class="mb-3 d-none">

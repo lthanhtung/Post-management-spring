@@ -19,7 +19,7 @@ public class Tag {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "name không được để trống")
+    @NotBlank(message = "Tag Name không được để trống")
     private String name;
 
     @ManyToMany(mappedBy = "tags")

@@ -65,6 +65,15 @@ public class UserController {
     @PostMapping("update-user")
     public String UpdateUser(@Valid @ModelAttribute User user,BindingResult bindingResult,Model model){
 
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("user",user);
+            return "user/update-user";
+        }
+        if (this.userService.isEmailExist(user.getEmail())){
+            bindingResult.rejectValue("email","email.exits","email đã tồn tại");
+            return "user/update-user";
+        }
+
         this.userService.updateUser(user);
         return "redirect:/users";
     }

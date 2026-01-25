@@ -19,11 +19,13 @@
         <div class="mb-3">
             <label>Title</label>
             <input th:field="*{title}" class="form-control">
+            <small class="text-danger" th:errors="*{title}"></small>
         </div>
 
         <div class="mb-3">
             <label>Content</label>
             <textarea th:field="*{content}" class="form-control" rows="4"></textarea>
+            <small class="text-danger" th:errors="*{content}"></small>
         </div>
 
         <div class="mb-3">

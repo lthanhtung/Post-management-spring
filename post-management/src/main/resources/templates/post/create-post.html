@@ -23,6 +23,7 @@
                     <div class="col-md-10 mb-3">
                         <label class="form-label">Title</label>
                         <input th:field="*{title}" type="text" class="form-control" placeholder="Enter post title">
+                        <small class="text-danger" th:errors="*{title}"></small>
                     </div>
                 </div>
 
@@ -31,6 +32,7 @@
                     <div class="col-md-10 mb-3">
                         <label class="form-label">Content</label>
                         <textarea th:field="*{content}" class="form-control" rows="4" placeholder="Enter post content"></textarea>
+                        <small class="text-danger" th:errors="*{content}"></small>
                     </div>
                 </div>
 
@@ -51,7 +53,7 @@
 
                 <!-- Actions -->
                 <div class="d-flex justify-content-end gap-2">
-                    <a href="posts.html" class="btn btn-outline-secondary px-4">Back</a>
+                    <a href="/posts" class="btn btn-outline-secondary px-4">Back</a>
                     <button type="submit" class="btn btn-primary px-4">Save</button>
                 </div>
 

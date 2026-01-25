@@ -40,11 +40,14 @@ public class PostController {
     }
 
     @PostMapping("/create-post")
-    public String createPost(@Valid @ModelAttribute Post post, @RequestParam String tagsInput, Authentication authentication){
+    public String createPost(@Valid @ModelAttribute Post post,BindingResult bindingResult ,@RequestParam String tagsInput, Authentication authentication){
 
         User user = this.userService.findUserByEmail(authentication.getName());
         post.setUser(user);
 
+        if (bindingResult.hasErrors()){
+            return "/post/create-post";
+        }
         this.postService.CreatePost(tagsInput,post);
 
         return "redirect:/posts";
